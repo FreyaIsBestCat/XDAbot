@@ -1,7 +1,8 @@
-const { messageThreshold, markovChannels } = require('../../../config/config.json') 
+const { messageThreshold, markovChannels, blacklist } = require('../../../config/config.json')
 const generateMarkovOutput = require('../../utils/discord/generateMarkovOutput');
 const handleBotMentioned = require('../../utils/discord/handleBotMentioned');
 const { saveMessageSafely } = require('../../services/messagesService');
+
 const messageSet = new Set();
 let messageCounter = 0;
 let previousMessage;
@@ -9,7 +10,10 @@ let previousMessage;
 module.exports = async (message, classifier, messages) => {
     if (message.content === previousMessage) return;
     handleBotMentioned(message);
-    saveMessageSafely(message);
+    if (!blacklist.includes(message.member.id)) {
+        saveMessageSafely(message);
+    }
+
     if (markovChannels.length !== 0 && !markovChannels.includes(message.channel.id)) return;
     messageCounter++;
     previousMessage = message.content;

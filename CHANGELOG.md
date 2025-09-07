@@ -1,4 +1,7 @@
 # Changelog
+## [1.8.0] - 2025-09-07
+### Added
+- Memory flush command for chatbot.
 
 ## [1.7.0] - 2025-07-20
 ### Added

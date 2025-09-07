@@ -14,7 +14,7 @@ module.exports = (client) => {
   console.log("Birthday scheduler initiated.")
 
 
-  schedule.scheduleJob('0 24 04 * * *', async function () {
+  schedule.scheduleJob('0 54 14 * * *', async function () {
     const birthdaysToday = getTodayBirthdaysFromDb()
     for (const birthday of birthdaysToday) {
       const guild = await client.guilds.fetch(birthday.guild_id);

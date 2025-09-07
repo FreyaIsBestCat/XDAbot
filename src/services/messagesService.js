@@ -1,6 +1,7 @@
 const { saveMessage, getAllMessagesContent, getAIDialogue } = require('../repository/messagesRepository')
 const { saveGuildToDb } = require('./guildService')
 const { saveUserToDb } = require('./userService')
+const { getResetTime } = require('./configService')
 
 function saveMessageSafely(message) {
     saveGuildToDb(message.guildId, message.guild?.name ?? 'Unknown Guild');
@@ -13,8 +14,8 @@ function getAllMessagesContentFromDb() {
 }
 
 function getAIConversationHistory(message){
-
-   return getAIDialogue(message.channelId, message.client.user.id);
+    const resetTimeStr = getResetTime();
+   return getAIDialogue(message.channelId, message.client.user.id, resetTimeStr);
 
 }
 

@@ -6,10 +6,11 @@ const GET_AI_DIALOGUE = `WITH user_pings AS (
 SELECT * FROM messages WHERE
     channel_id = :channelId AND
     author_id != :botId AND
-    content LIKE '%<@' || :botId || '>%'
+    content LIKE '%<@' || :botId || '>%' AND
+    timestamp > :lastResetTimestamp
     ORDER BY timestamp
     DESC
-    LIMIT 12),
+    LIMIT 8),
 bot_replies AS (SELECT m.* FROM messages m JOIN user_pings u ON m.reply_to = u.id WHERE m.author_id = :botId)
 SELECT *
 FROM ( SELECT * FROM user_pings
@@ -17,6 +18,7 @@ FROM ( SELECT * FROM user_pings
           SELECT * FROM bot_replies )
 ORDER BY timestamp ASC;
  `
+ 
 function getAllMessagesContent() {
     return db.prepare(GET_ALL_MESSAGES_CONTENT).all().map(r => r.content);
 }
@@ -32,8 +34,9 @@ function saveMessage(message) {
     );
 }
 
-function getAIDialogue(channelId, botId) {
-    return db.prepare(GET_AI_DIALOGUE).all({channelId, botId})
+function getAIDialogue(channelId, botId, lastResetTimestamp) {
+    console.log('Query params:', { channelId, botId, lastResetTimestamp  });
+    return db.prepare(GET_AI_DIALOGUE).all({channelId, botId, lastResetTimestamp})
 }
 
 module.exports = { getAllMessagesContent, saveMessage, getAIDialogue };
