@@ -9,7 +9,7 @@ let previousMessage;
 
 module.exports = async (message, classifier, messages) => {
     if (message.content === previousMessage) return;
-    handleBotMentioned(message);
+    await handleBotMentioned(message);
     if (!blacklist.includes(message.member.id)) {
         saveMessageSafely(message);
     }

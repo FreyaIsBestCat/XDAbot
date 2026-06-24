@@ -1,5 +1,5 @@
 async function loadImageClassifier() {
-  const { pipeline } = await import('@xenova/transformers');
+  const { pipeline } = await import('@huggingface/transformers');
   return pipeline('zero-shot-image-classification', 'Xenova/clip-vit-base-patch16');
 }
 

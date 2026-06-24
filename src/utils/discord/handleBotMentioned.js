@@ -2,11 +2,17 @@ const { Message, MessageFlags } = require('discord.js');
 const runModel = require('../python/pythonBridge.js');
 const { blacklist } = require('../../../config/config.json')
 const { getAIConversationHistory, saveMessageSafely } = require('../../services/messagesService.js')
+const { isMessageReplyDisabled } = require('../../state/messageReplyToggle.js');
 
 let invokedTime = 0;
 /** @param {Message} message */
 module.exports = async function (message) {
     if (message.mentions.has(message.client.user) && message.content.startsWith(`<@${message.client.user.id}>`)) {
+        if (isMessageReplyDisabled()) {
+            await message.reply("Please ask Freya to toggle me back on~");
+            return;
+        }
+
         if (blacklist.includes(message.member.id)) {
             return;
         }
