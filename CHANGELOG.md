@@ -1,4 +1,10 @@
 # Changelog
+## [1.9.0] - 2025-06-24
+### Added
+- Toggle between Legacy, Lively or Disabled chat reply mode.
+### Changed
+- Update dependencies.
+
 ## [1.8.0] - 2025-09-07
 ### Added
 - Memory flush command for chatbot.
