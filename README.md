@@ -1,5 +1,5 @@
 # XDAbot
-<img src="https://i.imgur.com/sNO7aOS.png" width="300" />
+<img src="https://i.imgur.com/Swpjp8A.png" width="300" />
 
 ***
 <img src="https://i.imgur.com/tsEMTW2.png" width="450" />
