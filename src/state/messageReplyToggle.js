@@ -4,7 +4,7 @@ const MESSAGE_REPLY_MODES = {
     DISABLED: 'disabled',
 };
 
-let messageReplyMode = MESSAGE_REPLY_MODES.LEGACY;
+let messageReplyMode = MESSAGE_REPLY_MODES.LIVELY;
 
 function getMessageReplyMode() {
     return messageReplyMode;
@@ -23,7 +23,7 @@ function isMessageReplyDisabled() {
 }
 
 function setMessageReplyDisabled(disabled) {
-    messageReplyMode = disabled ? MESSAGE_REPLY_MODES.DISABLED : MESSAGE_REPLY_MODES.LEGACY;
+    messageReplyMode = disabled ? MESSAGE_REPLY_MODES.DISABLED : MESSAGE_REPLY_MODES.LIVELY;
 }
 
 module.exports = {

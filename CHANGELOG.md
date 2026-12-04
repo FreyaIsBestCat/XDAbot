@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [1.10.0] - 2026-04-12
 ### Changed
 - Lively is now the default chat reply mode. It responds to mentions anywhere in a message and to direct replies to the bot, including replies with the ping turned off.
 - Legacy mode responds when a message starts with a bot mention. Chat reply modes ignore messages from bots.

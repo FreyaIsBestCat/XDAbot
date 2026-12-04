@@ -2,12 +2,40 @@ const { Message, MessageFlags } = require('discord.js');
 const runModel = require('../python/pythonBridge.js');
 const { blacklist } = require('../../../config/config.json')
 const { getAIConversationHistory, saveMessageSafely } = require('../../services/messagesService.js')
-const { isMessageReplyDisabled } = require('../../state/messageReplyToggle.js');
+const { MESSAGE_REPLY_MODES, getMessageReplyMode, isMessageReplyDisabled } = require('../../state/messageReplyToggle.js');
 
 let invokedTime = 0;
+
+async function isReplyToBot(message) {
+    if (!message.reference?.messageId) {
+        return false;
+    }
+
+    const repliedMessage = message.channel.messages.cache.get(message.reference.messageId)
+        ?? await message.channel.messages.fetch(message.reference.messageId).catch(() => null);
+
+    return repliedMessage?.author?.id === message.client.user.id;
+}
+
+async function shouldHandleMessageReply(message) {
+    if (message.author.bot) {
+        return false;
+    }
+
+    const mode = getMessageReplyMode();
+    const startsWithBotMention = message.content.startsWith(`<@${message.client.user.id}>`)
+        || message.content.startsWith(`<@!${message.client.user.id}>`);
+
+    if (mode === MESSAGE_REPLY_MODES.LEGACY) {
+        return startsWithBotMention;
+    }
+
+    return message.mentions.has(message.client.user) || await isReplyToBot(message);
+}
+
 /** @param {Message} message */
 module.exports = async function (message) {
-    if (message.mentions.has(message.client.user) && message.content.startsWith(`<@${message.client.user.id}>`)) {
+    if (await shouldHandleMessageReply(message)) {
         if (isMessageReplyDisabled()) {
             await message.reply("Please ask Freya to toggle me back on~");
             return;
@@ -24,6 +52,12 @@ module.exports = async function (message) {
             content: m.content
 
         }))
+        if (!history.some(m => m.id === message.id)) {
+            formattedHistoryPrompt.push({
+                role: 'user',
+                content: message.content,
+            });
+        }
         console.log(formattedHistoryPrompt);
         let currentTime = new Date().getTime();
         if (currentTime - invokedTime <  30 * 1000) {
