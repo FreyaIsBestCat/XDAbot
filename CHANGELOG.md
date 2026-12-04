@@ -1,4 +1,15 @@
 # Changelog
+
+## [Unreleased]
+### Changed
+- Lively is now the default chat reply mode. It responds to mentions anywhere in a message and to direct replies to the bot, including replies with the ping turned off.
+- Legacy mode responds when a message starts with a bot mention. Chat reply modes ignore messages from bots.
+- Disabled mode shows the re-enable notice for mentions anywhere in a message and for direct replies to the bot.
+- Include the current message in the AI prompt when it is missing from the saved conversation history.
+
+### Security
+- Upgrade Transformers.js to 4.3.2 and remove the vulnerable `tar` dependency (CVE-2026-140249).
+
 ## [1.9.0] - 2025-06-24
 ### Added
 - Toggle between Legacy, Lively or Disabled chat reply mode.
